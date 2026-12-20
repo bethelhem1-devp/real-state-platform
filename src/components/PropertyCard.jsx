@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { formatPrice } from "../utils/format";
+import FavoriteButton from "./FavoriteButton";
 
 const FALLBACK_IMG =
   "https://placehold.co/800x600/151e30/c9a24b?text=Dream+Builder";
@@ -27,6 +28,7 @@ export default function PropertyCard({ property }) {
           }}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
+        <FavoriteButton id={id} className="absolute right-3 top-3" />
         <span
           className={`absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide ${
             status === "sale" ? "bg-gold text-ink" : "bg-ink text-white"

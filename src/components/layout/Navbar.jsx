@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
+import { useFavorites } from "../../context/favoritesContext";
 
 const links = [
   { to: "/", label: "Home" },
@@ -9,6 +10,7 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const { count } = useFavorites();
 
   const linkClass = ({ isActive }) =>
     `block px-3 py-2 text-sm font-medium tracking-wide transition-colors ${
@@ -32,6 +34,24 @@ export default function Navbar() {
               </NavLink>
             </li>
           ))}
+
+          {/* Favorites heart with count badge */}
+          <li>
+            <Link
+              to="/favorites"
+              aria-label={`Favorites (${count} saved)`}
+              className="relative block px-3 py-2 text-xl text-white/80 hover:text-gold-light"
+            >
+              ♥
+              {count > 0 && (
+                <span className="absolute -right-1 top-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-xs font-semibold text-ink">
+                  {count}
+                </span>
+              )}
+            </Link>
+          </li>
+
+          {/* CTA button */}
           <li>
             <Link
               to="/contact"
@@ -72,6 +92,15 @@ export default function Navbar() {
               </NavLink>
             </li>
           ))}
+          <li>
+            <NavLink
+              to="/favorites"
+              className={linkClass}
+              onClick={() => setOpen(false)}
+            >
+              Favorites ({count})
+            </NavLink>
+          </li>
         </ul>
       )}
     </header>

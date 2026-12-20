@@ -1,50 +1,63 @@
-// ---------- helpers ----------
-const img = (id) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=80`;
-
 // ---------- agents ----------
+const A = "/images/agents";
+
 const agents = [
   {
     name: "Selam Bekele",
     role: "Senior Agent",
     phone: "+251911000001",
-    photo: "https://i.pravatar.cc/150?img=47",
+    photo: `${A}/rls_girl.jpg`,
   },
   {
     name: "Dawit Alemu",
     role: "Luxury Specialist",
     phone: "+251911000002",
-    photo: "https://i.pravatar.cc/150?img=12",
+    photo: `${A}/rls_men_2.jpg`,
   },
   {
     name: "Hana Tesfaye",
     role: "Rental Advisor",
     phone: "+251911000003",
-    photo: "https://i.pravatar.cc/150?img=32",
+    photo: `${A}/rls_girl_2.jpg`,
   },
 ];
+// ---------- local photo pools (files are in public/images/properties) ----------
+const P = "/images/properties";
 
-// ---------- photo pools (swap IDs anytime) ----------
 const villa = [
-  "photo-1564013799919-ab600027ffc6",
-  "photo-1512917774080-9991f1c4c750",
-  "photo-1600596542815-ffad4c1539a9",
-  "photo-1600585154340-be6161a56a0c",
-];
-const modern = [
-  "photo-1613490493576-7fde63acd811",
-  "photo-1600607687939-ce8a6c25118c",
-  "photo-1580587771525-78b9dba3b914",
-  "photo-1568605114967-8130f3a36994",
-];
-const apartment = [
-  "photo-1545324418-cc1a3fa10c00",
-  "photo-1502672260266-1c1ef2d93688",
-  "photo-1522708323590-d24dbb6b0267",
-  "photo-1605276374104-dee2a0ed3cd6",
+  `${P}/rls_gpuls2.jpg`,
+  `${P}/rls_gpuls2_2.jpg`,
+  `${P}/rls_home.jpg`,
+  `${P}/rls_home_2.jpg`,
 ];
 
-const gallery = (pool) => pool.map(img);
+const villaStreet = [
+  `${P}/rls_gpuls2_2.jpg`,
+  `${P}/rls_gpuls2.jpg`,
+  `${P}/rls_home_2.jpg`,
+  `${P}/rls_home.jpg`,
+];
+
+const apartment = [
+  `${P}/rls_buld.webp`,
+  `${P}/moti.jpg`,
+  `${P}/rls_home.jpg`,
+  `${P}/rls_home_2.jpg`,
+];
+
+const city = [
+  `${P}/gift.jpg`,
+  `${P}/moti.jpg`,
+  `${P}/rls_home_2.jpg`,
+  `${P}/rls_buld.webp`,
+];
+
+const commercial = [
+  `${P}/gift.jpg`,
+  `${P}/rls_buld.webp`,
+  `${P}/moti.jpg`,
+  `${P}/rls_home.jpg`,
+];
 
 // ---------- properties ----------
 export const properties = [
@@ -60,7 +73,7 @@ export const properties = [
     bathrooms: 5,
     area: 520,
     featured: true,
-    images: gallery(villa),
+    images: villa,
     description:
       "A stunning villa in a gated compound with a private pool, landscaped garden, and elegant finishes throughout.",
     amenities: ["Swimming pool", "Garden", "Parking", "24/7 security", "Generator", "Water tank"],
@@ -78,7 +91,7 @@ export const properties = [
     bathrooms: 2,
     area: 165,
     featured: true,
-    images: gallery(apartment),
+    images: apartment,
     description:
       "Bright, modern apartment close to schools and shops, with a spacious balcony and fitted kitchen.",
     amenities: ["Elevator", "Parking", "Security", "Balcony", "Water tank"],
@@ -96,7 +109,7 @@ export const properties = [
     bathrooms: 4,
     area: 450,
     featured: true,
-    images: gallery(modern),
+    images: villaStreet,
     description:
       "A spacious G+2 villa with a family lounge, maid's quarters, and a large compound in a quiet neighbourhood.",
     amenities: ["Garden", "Parking", "Maid's room", "Security", "Generator"],
@@ -114,7 +127,7 @@ export const properties = [
     bathrooms: 2,
     area: 110,
     featured: false,
-    images: gallery(apartment),
+    images: apartment,
     description:
       "Fully furnished apartment ideal for professionals and diplomats, minutes from Bole Airport.",
     amenities: ["Furnished", "Elevator", "Parking", "Wi-Fi ready", "Security"],
@@ -132,7 +145,7 @@ export const properties = [
     bathrooms: 4,
     area: 380,
     featured: true,
-    images: gallery(apartment),
+    images: city,
     description:
       "A top-floor penthouse with panoramic city views, a private terrace, and high-end finishes.",
     amenities: ["Terrace", "Elevator", "Parking", "Gym access", "Generator"],
@@ -150,7 +163,7 @@ export const properties = [
     bathrooms: 1,
     area: 105,
     featured: false,
-    images: gallery(apartment),
+    images: [...apartment].reverse(),
     description:
       "Well-kept condominium with good natural light, close to public transport and markets.",
     amenities: ["Parking", "Water tank", "Security"],
@@ -168,7 +181,7 @@ export const properties = [
     bathrooms: 3,
     area: 300,
     featured: false,
-    images: gallery(modern),
+    images: villaStreet,
     description:
       "A comfortable villa with a large garden and guest room, popular with embassy and NGO staff.",
     amenities: ["Garden", "Parking", "Security", "Generator", "Guest room"],
@@ -186,7 +199,7 @@ export const properties = [
     bathrooms: 4,
     area: 340,
     featured: true,
-    images: gallery(villa),
+    images: villa,
     description:
       "A clean, modern design with floor-to-ceiling windows, open-plan living, and a private garden.",
     amenities: ["Garden", "Parking", "Smart lock", "Security", "Water tank"],
@@ -204,7 +217,7 @@ export const properties = [
     bathrooms: 1,
     area: 55,
     featured: false,
-    images: gallery(apartment),
+    images: [...apartment].reverse(),
     description:
       "Compact and cosy studio, perfect for a single professional or a couple.",
     amenities: ["Furnished", "Elevator", "Security"],
@@ -222,7 +235,7 @@ export const properties = [
     bathrooms: 2,
     area: 150,
     featured: false,
-    images: gallery(apartment),
+    images: [`${P}/moti.jpg`, `${P}/rls_buld.webp`, `${P}/rls_home_2.jpg`, `${P}/rls_home.jpg`],
     description:
       "A well-planned apartment in a secure complex with a playground and ample parking.",
     amenities: ["Playground", "Parking", "Elevator", "Security"],
@@ -240,7 +253,7 @@ export const properties = [
     bathrooms: 2,
     area: 200,
     featured: false,
-    images: gallery(modern),
+    images: commercial,
     description:
       "Open-plan office floor in a prime business district with meeting rooms and reliable power.",
     amenities: ["Elevator", "Parking", "Generator", "Reception area"],
@@ -258,7 +271,7 @@ export const properties = [
     bathrooms: 4,
     area: 410,
     featured: false,
-    images: gallery(villa),
+    images: villaStreet,
     description:
       "A grand family villa with a large living area, covered parking, and a mature garden.",
     amenities: ["Garden", "Covered parking", "Maid's room", "Security", "Generator"],

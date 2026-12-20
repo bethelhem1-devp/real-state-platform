@@ -1,7 +1,9 @@
 import { Link, useParams } from "react-router-dom";
 import ImageGallery from "../components/details/ImageGallery";
 import AgentContactCard from "../components/details/AgentContactCard";
+import MortgageCalculator from "../components/details/MortgageCalculator";
 import PropertyCard from "../components/PropertyCard";
+import FavoriteButton from "../components/FavoriteButton";
 import { properties } from "../data/properties";
 import { formatPrice } from "../utils/format";
 
@@ -32,7 +34,7 @@ export default function PropertyDetails() {
     bathrooms, area, images, description, amenities, agent,
   } = property;
 
-  // Same area or same type, but not this property
+  // Same status, and same area or same type, but not this property
   const similar = properties
     .filter(
       (p) =>
@@ -58,7 +60,7 @@ export default function PropertyDetails() {
         <span className="text-ink">{title}</span>
       </nav>
 
-      {/* Title + price */}
+      {/* Title + price + favorite */}
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
           <span
@@ -73,9 +75,13 @@ export default function PropertyDetails() {
           </h1>
           <p className="mt-1 text-ink/60">📍 {address}</p>
         </div>
-        <p className="font-display text-3xl font-semibold text-gold">
-          {formatPrice(price, status)}
-        </p>
+
+        <div className="flex items-center gap-3">
+          <p className="font-display text-3xl font-semibold text-gold">
+            {formatPrice(price, status)}
+          </p>
+          <FavoriteButton id={property.id} className="border border-ink/10" />
+        </div>
       </div>
 
       {/* key={id} resets the gallery when you open a different property */}
@@ -118,7 +124,10 @@ export default function PropertyDetails() {
             </ul>
           </section>
 
-          {/* Map comes in a later stage */}
+          {/* Mortgage calculator: only for properties for sale */}
+          {status === "sale" && <MortgageCalculator price={price} />}
+
+          {/* Map comes in Stage 7 */}
         </div>
 
         <AgentContactCard agent={agent} propertyTitle={title} />
